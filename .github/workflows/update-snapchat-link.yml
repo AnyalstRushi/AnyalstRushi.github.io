@@ -1,0 +1,27 @@
+name: Update Snapchat link
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/update-snapchat-link.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Swap Snapchat share_id
+        run: sed -i 's/share_id=vmtUyNxgJNw/share_id=ZSOQOqzN7QA/' index.html
+      - name: Commit if changed
+        run: |
+          if ! git diff --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add index.html
+            git commit -m "Update Snapchat link"
+            git push
+          fi
