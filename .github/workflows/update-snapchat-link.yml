@@ -14,14 +14,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Swap Snapchat share_id
-        run: sed -i 's/share_id=vmtUyNxgJNw/share_id=ZSOQOqzN7QA/' index.html
+      - name: Point Snapchat button to the app
+        run: |
+          sed -i 's|https://www.snapchat.com/add/rushiwavhal1617?share_id=ZSOQOqzN7QA&amp;locale=en-IN|intent://add/rushiwavhal1617#Intent;package=com.snapchat.android;scheme=snapchat;S.browser_fallback_url=https%3A%2F%2Fwww.snapchat.com%2Fadd%2Frushiwavhal1617;end|' index.html
       - name: Commit if changed
         run: |
           if ! git diff --quiet; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add index.html
-            git commit -m "Update Snapchat link"
+            git commit -m "Open Snapchat app from button"
             git push
           fi
